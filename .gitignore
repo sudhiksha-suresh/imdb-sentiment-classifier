@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+.vscode/
+.idea/
+# Real Kaggle data (~66 MB): download it, do not commit it
+IMDB Dataset.csv
+# Synthetic prototype data is regenerated automatically
+prototype/IMDB_Dataset_SYNTHETIC.csv

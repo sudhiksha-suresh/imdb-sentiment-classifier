@@ -1,0 +1,7 @@
+# Limitations of the classifier (paragraph for submission)
+
+**1. Bag-of-words cannot model context beyond two words.** TF-IDF with Multinomial Naive Bayes treats each unigram/bigram as an independent feature, so negation is only captured when it sits right next to the sentiment word ("not good"). Scope-crossing negation ("I did not think the acting was good"), sarcasm ("great, another two hours of my life gone") and mixed reviews ("wonderful visuals, dreadful script") are misread, and the independence assumption makes the predicted probabilities over-confident (many near 0 or 1).
+
+**2. It is only as general as its training data.** The model learns the vocabulary of 50,000 English IMDB reviews of mostly older films, filtered to strongly positive (>=7/10) or strongly negative (<=4/10) ratings, with no neutral class and some duplicate reviews that may appear in both train and test, slightly inflating accuracy. The streaming service's 300 new films and its own review sources may use different slang, genres and languages, so accuracy there will probably be lower than the reported test score and should be re-checked on a small hand-labelled sample before the per-film positivity scores are trusted.
+
+*(Other points worth knowing: lemmatization uses WordNet's default noun POS, so verbs like "loved" stay unchanged; word_count counts HTML fragments; reviews that clean to an empty string are still classified from an all-zero vector.)*
